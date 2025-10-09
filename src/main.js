@@ -6,8 +6,6 @@ function main() {
   return (
     <div className="mainbox">
       <Telp />
-      <Telp />
-      <Telp />
     </div>
   );
 }

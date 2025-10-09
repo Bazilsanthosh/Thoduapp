@@ -1,13 +1,19 @@
-import React, { createContext, useState } from "react";
+import React, { createContext, useState, useEffect } from "react";
 import { nanoid } from "nanoid";
 
 export const Context = createContext();
 
 export const ContextProvider = ({ children }) => {
-  const [tempInput, setTempInput] = useState(""); // typed but not committed
-  const [input, setInput] = useState(""); // committed value
-  const [datas, setDatas] = useState([]);
-
+  const [tempInput, setTempInput] = useState("");
+  const [input, setInput] = useState("");
+  const [datas, setDatas] = useState(() => {
+    // Load from localStorage on initial render
+    const stored = localStorage.getItem("datas");
+    return stored ? JSON.parse(stored) : [];
+  });
+  useEffect(() => {
+    localStorage.setItem("datas", JSON.stringify(datas));
+  }, [datas]);
   const addData = () => {
     const newItem = {
       list: tempInput.trim(),
@@ -15,8 +21,8 @@ export const ContextProvider = ({ children }) => {
       indexId: datas.length,
     };
     setDatas([...datas, newItem]);
-    setInput(tempInput.trim()); // commit it
-    setTempInput(""); // reset
+    setInput(tempInput.trim());
+    setTempInput("");
   };
 
   return (
